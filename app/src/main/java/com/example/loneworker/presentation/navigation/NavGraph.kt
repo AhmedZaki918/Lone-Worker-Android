@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.loneworker.presentation.home.HomeScreen
+import com.example.loneworker.presentation.rescue_team.TeamScreen
 import com.example.loneworker.presentation.timer.TimerScreen
 
 @Composable
@@ -20,6 +21,10 @@ fun NavGraph(
         }
         composable(route = Screen.TIMER_SCREEN.route) {
             TimerScreen(navController = navController)
+        }
+
+        composable(route = Screen.TEAM_SCREEN.route) {
+            TeamScreen(navController = navController)
         }
     }
 }

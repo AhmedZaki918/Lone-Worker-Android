@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Lone Worker</string>
+    <string name="setup_your_alert">Setup Your Alert</string>
+    <string name="fill_in_the_details">Fill in the details to start monitoring</string>
+    <string name="enter_time_in_mins">Enter time in mins</string>
+    <string name="your_name">Your Name</string>
+    <string name="your_location">Your Location</string>
+    <string name="rescue_team">Rescue team</string>
+    <string name="reset">Reset</string>
+    <string name="stop">Stop</string>
+    <string name="lone_worker">Lone Worker</string>
+    <string name="work_safe">Work Safe. Stay Connected</string>
+    <string name="minutes">Minutes</string>
+    <string name="seconds">Seconds</string>
 </resources>
