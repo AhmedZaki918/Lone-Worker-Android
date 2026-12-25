@@ -10,6 +10,11 @@
     <string name="stop">Stop</string>
     <string name="lone_worker">Lone Worker</string>
     <string name="work_safe">Work Safe. Stay Connected</string>
+    <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="seconds">Seconds</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="three_digits_only"> 3 Digits only required</string>
+    <string name="required_fields">All fields are required</string>
+    <string name="required_input">"First member required"</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.example.loneworker.presentation.timer
 
+import android.telephony.SmsManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +56,7 @@ import com.example.loneworker.ui.theme.Red001
 import com.example.loneworker.ui.theme.SMALL_MARGIN
 import com.example.loneworker.util.ButtonLoneWorker
 import com.example.loneworker.util.MotionDetector
+import com.example.loneworker.util.formatTimer
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -181,8 +183,9 @@ fun TimerHeader() {
 
 @Composable
 fun Timer(isMoving: Boolean) {
-    val minutes = 2
-    var seconds by remember { mutableIntStateOf(minutes * 60) }
+    val minutes = 1
+    var seconds by remember { mutableIntStateOf(  minutes * 60) }
+    val context = LocalContext.current
 
     LaunchedEffect(isMoving) {
         if (isMoving) {
@@ -196,6 +199,31 @@ fun Timer(isMoving: Boolean) {
             }
         }
     }
+
+        if (seconds == 0){
+        val smsManager = context.getSystemService(SmsManager::class.java)
+        val message = "Emergency! I need help. Please contact me immediately."
+
+
+                smsManager.sendTextMessage(
+                    "01111574448",
+                    null,
+                    message,
+                    null,
+                    null
+                )
+
+                smsManager.sendTextMessage(
+                    "01127775789",
+                    null,
+                    message,
+                    null,
+                    null
+                )
+            }
+
+
+
 
 
     Card(
@@ -242,8 +270,8 @@ fun Timer(isMoving: Boolean) {
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
                     },
-                    text = "%02d:%02d".format(seconds / 60, seconds % 60),
-                    fontSize = 60.sp,
+                    text = formatTimer(minutes,seconds),
+                    fontSize = if (minutes > 60) 45.sp else 60.sp,
                     fontWeight = FontWeight.Bold,
                     color = DarkBlue
                 )
@@ -255,13 +283,13 @@ fun Timer(isMoving: Boolean) {
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
                     },
-                    text = if (seconds > 60) stringResource(R.string.minutes)
+                    text = if (minutes > 60) stringResource(R.string.hours)
+                    else if (seconds > 60) stringResource(R.string.minutes)
                     else stringResource(R.string.seconds),
                     fontSize = 18.sp,
                     color = Color.Gray
                 )
             }
-
 
 
             CircularProgressIndicator(
@@ -278,4 +306,3 @@ fun Timer(isMoving: Boolean) {
         }
     }
 }
-

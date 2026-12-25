@@ -11,6 +11,11 @@
     <string name="stop">إيقاف</string>
     <string name="lone_worker">العامل الوحيد</string>
     <string name="work_safe">اعمل بأمان، وابقَ على اتصال</string>
+    <string name="hours">ساعات</string>
     <string name="minutes">دقائق</string>
     <string name="seconds">ثوانى</string>
+    <string name="permission_denied">تم رفض الإذن</string>
+    <string name="three_digits_only">مطلوب ثلاثة أرقام فقط</string>
+    <string name="required_fields">كل البيانات مطلوبة</string>
+    <string name="required_input">أول عضو مطلوب</string>
 </resources>
